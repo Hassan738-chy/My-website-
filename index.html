@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- CSS connect karne ke liye -->
+<link rel="stylesheet" href="style.css"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+  <!-- yahan pe tumhara pehle ka head ka code hoga -->
+  
+  <style>
+    body {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<!-- JavaScript connect karne ke liye -->
+<script src="script.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VIP Professional Website</title>
+<style>
+  /* Reset & base */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {<body>
+    <h1>Welcome to My Website</h1>
+    <p>Yeh ek sample paragraph hai.</p>
+    <button onclick="showMessage()">Click Me</button>
+</body>
+    margin: 0; padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a1e3f, #1f3f72);
+    color: #f8f8f8;
+    scroll-behavior: smooth;
+    min-height: 100vh;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Navbar */
+  header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(10,30,63,0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+  .logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #ffb800;
+    letter-spacing: 2px;
+    user-select: none;
+  }
+  nav a {
+    margin-left: 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #d1d1d1;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  nav a:hover, nav a:focus {
+    color: #ffb800;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #ffb800;
+    transition: width 0.3s ease;
+  }
+  nav a:hover::after, nav a:focus::after {
+    width: 100%;
+  }
+
+  /* Hero Section */
+  .hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+    text-align: center;
+    margin-top: 70px; /* offset for fixed header */
+  }
+  .hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    color: #ffb800;
+    text-shadow: 0 2px 8px rgba(255,184,0,0.7);
+  }
+  .hero p {
+    font-size: 1.3rem;
+    color: #d0d0d0;
+    margin-bottom: 40px;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+  .btn-primary {
+    background: #ffb800;
+    color: #0a1e3f;
+    border: none;
+    padding: 15px 45px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 35px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255,184,0,0.6);
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+  .btn-primary:hover, .btn-primary:focus {
+    background: #e6a400;
+    transform: scale(1.1);
+  }
+
+  /* Profile Image */
+  .profile-img {
+    margin: 40px auto 60px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 5px solid #ffb800;
+    box-shadow: 0 0 20px #ffb800aa;
+    object-fit: cover;
+  }
+
+  /* Contact Form */
+  .contact-section {
+    max-width: 450px;
+    margin: 0 auto 60px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(255, 184, 0, 0.3);
+  }
+  .contact-section h2 {
+    color: #ffb800;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+  .contact-section label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #f5f5f5;
+  }
+  .contact-section input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    background: rgba(255,255,255,0.9);
+    transition: box-shadow 0.3s ease;
+  }
+  .contact-section input:focus {
+    box-shadow: 0 0 10px #ffb800;
+  }
+  .contact-section button {
+    width: 100%;
+    background: #ffb800;
+    border: none;
+    padding: 15px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    border-radius: 35px;
+    cursor: pointer;
+    color: #0a1e3f;
+    box-shadow: 0 6px 15px rgba(255,184,0,0.6);
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+  .contact-section button:hover, .contact-section button:focus {
+    background: #e6a400;
+    transform: scale(1.05);
+  }
+  .message {
+    margin-top: 15px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .message.success {
+    color: #a7e079;
+  }
+  .message.error {
+    color: #ff6b6b;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 20px 10px;
+    color: #bbbbbb;
+    font-size: 14px;
+    background: #0a1e3f;
+    box-shadow: inset 0 1px 4px #00000050;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+    .hero p {
+      font-size: 1rem;
+      max-width: 90vw;
+    }
+    header {
+      padding: 15px 20px;
+    }
+    nav a {
+      margin-left: 15px;
+      font-size: 0.9rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">My VIP Site</div>
+  <nav>
+    <a href="#home" tabindex="1">Home</a>
+    <a href="#about" tabindex="2">About</a>
+    <a href="#contact" tabindex="3">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home" role="banner" aria-label="Welcome Section">
+  <h1>Welcome to My Professional Website</h1>
+  <p>Your one-stop destination for top quality services, built with passion and precision.</p>
+  <button class="btn-primary" onclick="alert('Thank you for clicking!')">Get Started</button>
+  <img src="https://i.imgur.com/yourPic.jpg" alt="Profile Picture" class="profile-img" />
+</section>
+
+<section class="container" id="about" aria-label="About Me Section" style="text-align:center; max-width:700px; margin: auto 20px 60px;">
+  <h2 style="color:#ffb800; margin-bottom:15px;">About Me</h2>
+  <p style="font-size: 1.1rem; line-height: 1.7; color:#e0e0e0;">
+    I am a dedicated web developer who believes in crafting beautiful and functional digital experiences.  
+    My goal is to bring creativity and professionalism together for every project.
+  </p>
+</section>
+
+<section class="contact-section" id="contact" aria-label="Contact Form Section">
+  <h2>Contact Me</h2>
+  <form id="contactForm" novalidate>
+    <label for="nameInput">Name</label>
+    <input type="text" id="nameInput" name="name" placeholder="Your name" required aria-required="true" />
+
+    <label for="emailInput">Email</label>
